@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mmsvibex – Embed &amp; Share Fast MP4 Videos Online</title>
+    <meta
+      name="description"
+      content="Discover, stream, and embed fast-loading MP4 videos with clean responsive players, instant iframe snippets, and search-indexed video pages on mmsvibex."
+    />
+    <meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mmsvibex" />
+    <meta property="og:title" content="mmsvibex – Embed &amp; Share Fast MP4 Videos Online" />
+    <meta
+      property="og:description"
+      content="Discover, stream, and embed fast-loading MP4 videos with clean responsive players and search-indexed video pages on mmsvibex."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="mmsvibex – Embed &amp; Share Fast MP4 Videos Online" />
+    <meta
+      name="twitter:description"
+      content="Discover, stream, and embed fast-loading MP4 videos with clean responsive players on mmsvibex."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mmsvibex_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!--ssr-head-->
+  </head>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-rose-600 selection:text-white">
+    <div id="root"><!--ssr-outlet--></div>
+    <!--ssr-state-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
