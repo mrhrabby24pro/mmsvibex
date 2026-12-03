@@ -370,9 +370,11 @@ app.get('*', async (req: Request, res: Response) => {
       };
       renderFn = mod.render;
     } else {
+      const ssrHtmlPath = path.resolve(process.cwd(), 'dist-server', 'index.html');
       const distHtmlPath = path.resolve(process.cwd(), 'dist', 'index.html');
+      const templatePath = fs.existsSync(ssrHtmlPath) ? ssrHtmlPath : distHtmlPath;
       const ssrEntryPath = path.resolve(process.cwd(), 'dist-server', 'entry-server.js');
-      template = fs.readFileSync(distHtmlPath, 'utf-8');
+      template = fs.readFileSync(templatePath, 'utf-8');
       const mod = (await import(pathToFileURL(ssrEntryPath).href)) as {
         render: (state: InitialPageState) => string;
       };
