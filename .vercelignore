@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+data
+public/assets/aistudio
+*.log
+.env
+.env.local
+.DS_Store

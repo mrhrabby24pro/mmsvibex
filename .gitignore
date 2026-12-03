@@ -3,6 +3,8 @@ build/
 dist/
 dist-server/
 data/
+.vercel/
+public/assets/aistudio/
 coverage/
 .DS_Store
 *.log

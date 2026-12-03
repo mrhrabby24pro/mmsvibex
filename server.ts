@@ -265,7 +265,8 @@ app.get('/embed/:slug', (req: Request, res: Response) => {
 let vitePromise: Promise<ViteDevServer> | null = null;
 async function getVite(): Promise<ViteDevServer> {
   if (!vitePromise) {
-    const { createServer } = await import('vite');
+    const vitePkg = 'vite';
+    const { createServer } = (await import(/* @vite-ignore */ vitePkg)) as typeof import('vite');
     vitePromise = createServer({
       server: {
         middlewareMode: true,
