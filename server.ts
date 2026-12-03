@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { pathToFileURL } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import type { ViteDevServer } from 'vite';
 import {
   type AuthenticatedRequest,
@@ -371,10 +371,24 @@ app.get('*', async (req: Request, res: Response) => {
       };
       renderFn = mod.render;
     } else {
-      const ssrHtmlPath = path.resolve(process.cwd(), 'dist-server', 'index.html');
-      const distHtmlPath = path.resolve(process.cwd(), 'dist', 'index.html');
-      const templatePath = fs.existsSync(ssrHtmlPath) ? ssrHtmlPath : distHtmlPath;
-      const ssrEntryPath = path.resolve(process.cwd(), 'dist-server', 'entry-server.js');
+      const moduleDir = path.dirname(fileURLToPath(import.meta.url));
+      const htmlCandidates = [
+        path.resolve(moduleDir, 'index.html'),
+        path.resolve(process.cwd(), 'dist-server', 'index.html'),
+        path.resolve(process.cwd(), 'dist', 'index.html'),
+      ];
+      const templatePath = htmlCandidates.find((p) => fs.existsSync(p));
+      if (!templatePath) {
+        throw new Error(`SSR HTML template not found in: ${htmlCandidates.join(', ')}`);
+      }
+      const entryCandidates = [
+        path.resolve(moduleDir, 'entry-server.js'),
+        path.resolve(process.cwd(), 'dist-server', 'entry-server.js'),
+      ];
+      const ssrEntryPath = entryCandidates.find((p) => fs.existsSync(p));
+      if (!ssrEntryPath) {
+        throw new Error(`SSR entry bundle not found in: ${entryCandidates.join(', ')}`);
+      }
       template = fs.readFileSync(templatePath, 'utf-8');
       const mod = (await import(pathToFileURL(ssrEntryPath).href)) as {
         render: (state: InitialPageState) => string;

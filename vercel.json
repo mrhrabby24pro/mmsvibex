@@ -1,22 +1,13 @@
 {
-  "version": 2,
-  "framework": null,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.ts": {
-      "includeFiles": "{dist,dist-server}/**"
+    "api/index.mjs": {
+      "includeFiles": "dist-server/**"
     }
   },
   "rewrites": [
-    {
-      "source": "/assets/(.*)",
-      "destination": "/assets/$1"
-    },
-    {
-      "source": "/src/assets/(.*)",
-      "destination": "/src/assets/$1"
-    },
     {
       "source": "/(.*)",
       "destination": "/api/index"

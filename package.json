@@ -1,11 +1,14 @@
 {
-  "name": "react-example",
+  "name": "mmsvibex",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/vercel-postbuild.mjs",
+    "build": "node scripts/build.mjs",
     "start": "NODE_ENV=production tsx server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-server server.js",
